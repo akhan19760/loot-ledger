@@ -104,7 +104,7 @@ export function BonusRound({ games, storeNames }: { games: readonly GameSummary[
           </p>
         </header>
 
-        <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-10">
+        <div className="grid items-center gap-6 md:grid-cols-[minmax(0,36rem)_auto_minmax(0,36rem)] md:justify-center md:gap-10">
           <Card game={known} store={storeNames.get(known.best.store) ?? known.best.store} revealed tone="known" />
 
           <div className="grid justify-items-center gap-4 md:order-none">
@@ -192,10 +192,10 @@ function Stat({ label, value }: { label: string; value: number }) {
 /** A game card for the round: the cover, the name, and the price (counted up when it's revealed). */
 function Card({ game, store, revealed, tone }: { game: GameSummary; store: string; revealed: boolean; tone: "known" | "hidden" | "right" | "wrong" }) {
   return (
-    <div className="grid grid-cols-[minmax(0,9rem)_1fr] items-end gap-5 md:grid-cols-[minmax(0,15rem)_1fr] md:gap-7">
+    <div className="grid grid-cols-[minmax(0,9rem)_1fr] items-end gap-5 md:grid-cols-1 md:gap-6">
       <div
         className={cn(
-          "chamfer-lg relative aspect-[4/5] overflow-hidden bg-raised p-0 transition-[padding,background-color] duration-500",
+          "chamfer-lg relative aspect-[4/5] overflow-hidden bg-raised p-0 transition-[padding,background-color] duration-500 md:w-full md:max-w-[36rem]",
           tone === "right" && "bg-primary p-2",
           tone === "wrong" && "bg-destructive p-2",
         )}

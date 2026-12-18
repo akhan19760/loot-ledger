@@ -15,3 +15,9 @@ netlify/functions/
 .vercel/
 .vercel
 .env*
+
+# taste-skill inspector screenshots (old-design photos, not assets)
+.taste-skill/**/*.jpg
+
+# generated inspector reports, kept locally
+reports/
