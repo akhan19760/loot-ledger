@@ -75,7 +75,8 @@ async function fetchPayload(base: string, { delayMs, log }: FetchOptions): Promi
  */
 export function ventureCards(html: string): VentureProduct[] {
   return html.split('class="product-cart"').slice(1).flatMap((card) => {
-    const field = (name: string) => card.match(new RegExp(`class="addToCard${name}" value="([^"]*)"`))?.[1];
+    // The inputs' attributes sit on separate lines, so match the whole tag and read its value.
+    const field = (name: string) => card.match(new RegExp(`<input\\b[^>]*\\bclass="addToCard${name}"[^>]*>`))?.[0].match(/\bvalue="([^"]*)"/)?.[1];
     const id = Number(field("HiddenId"));
     const name = field("Name");
     const url = card.match(/data-url="([^"]*)"/)?.[1];
