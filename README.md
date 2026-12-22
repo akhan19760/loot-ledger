@@ -30,35 +30,33 @@ Compare new and used PlayStation game prices across Pakistani game stores in one
 
 ## Quick start
 
-Requires Python 3.10+. There are no packages to install.
+Requires Node 22+ and pnpm.
 
 ```bash
-python genres.py   # one-time: download genres from Wikidata
-python fetch.py    # download all store catalogs (~2-3 min)
-python build.py    # build the library
+pnpm install
+pnpm dev                                          # API and web app together
+pnpm --filter @lootledger/server refresh:genres   # one-time: download genres from Wikidata
+pnpm --filter @lootledger/server refresh:prices   # fetch every store and rebuild the library
 ```
 
-Then open `site/index.html` in your browser.
-
-On Windows, `update.bat` runs all three steps and opens the library.
+`refresh:prices` also takes store ids (`refresh:prices khanani`) to refresh just those.
 
 ## How it works
 
 ```
-stores.json ─► fetch.py ─► raw/*.json ─┐
-                                        ├─► build.py ─► site/data.js ─► site/index.html
-genres.py ─► raw/wikidata_games.json ──┘
+stores.json ─► server (fetch each store) ─► SQLite ─► API ─► web app
+Wikidata ────► genres ───────────────────────┘
 ```
 
-| File | Purpose |
+| Path | Purpose |
 |---|---|
-| `stores.json` | List of stores |
-| `fetch.py` | Downloads product feeds: Shopify `/products.json`, WooCommerce Store API |
-| `genres.py` | Downloads game titles and genres from Wikidata |
-| `build.py` | Classifies products, detects platform and condition, groups by game, adds genres |
-| `site/index.html` | The library UI (static, no server needed) |
+| `stores.json` | List of stores and their delivery fees |
+| `server/src/ingest/` | Downloads product feeds: Shopify `/products.json`, WooCommerce Store API, Payload CMS, Venture Games category pages |
+| `server/src/catalog/` | Classifies products, detects platform and condition, groups by game, adds genres |
+| `server/src/jobs/` | The scheduled and one-off refresh jobs |
+| `web/` | The library UI |
 
-The data comes from each store's public product feed. The scripts don't scrape any HTML. The one exception is Venture Games: its own PHP site has no feed, so the server reads its category pages instead.
+The data comes from each store's public product feed. The server doesn't scrape any HTML. The one exception is Venture Games: its own PHP site has no feed, so the server reads its category pages instead.
 
 ## Adding a store
 
@@ -68,7 +66,7 @@ If the store runs Shopify (`https://<store>/products.json` returns JSON), WooCom
 {"id": "mystore", "name": "My Store", "platform": "shopify", "base": "https://mystore.pk"}
 ```
 
-Then run `fetch.py` and `build.py`.
+Then run `pnpm --filter @lootledger/server refresh:prices mystore`.
 
 ## Delivery fees
 
