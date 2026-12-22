@@ -20,7 +20,7 @@ const STRIP = [
   String.raw`\bedition\b`,
 ].map((p) => pyRegex(p, "gi"));
 
-// The rest of build.py's clean-up used re.sub without re.I.
+// The rest of the clean-up used re.sub without re.I.
 const sub = (s: string, pattern: string, repl: string) => s.replace(pyRegex(pattern, "g"), repl);
 const SEPARATORS = " -–—|/,:";
 

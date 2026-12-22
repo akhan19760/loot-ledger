@@ -1,5 +1,5 @@
-// Shapes shared by the API and the web app. They mirror what build.py produced
-// in site/data.js, so the port can be checked field by field.
+// Shapes shared by the API and the web app. They mirror the library the original
+// Python build produced.
 
 export type Kind = "game" | "hardware" | "giftcard" | "other";
 export type Condition = "new" | "used";

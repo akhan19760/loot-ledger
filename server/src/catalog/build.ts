@@ -13,7 +13,7 @@ import { pyCompare, pyLen } from "./pyregex.ts";
 import { cleanTitle, gameKey } from "./titles.ts";
 
 export interface BuildInput {
-  /** In stores.json order: it decides tie-breaks when sorting, as in build.py. */
+  /** In stores.json order: it decides tie-breaks when sorting. */
   stores: StoreConfig[];
   feeds: Map<string, { fetchedAt: string; products: unknown[] }>;
   wikidata: WikidataGames | null;
@@ -91,7 +91,7 @@ function mostCommonTitle(names: string[]): string {
   return best;
 }
 
-/** The summary build.py printed after each build. */
+/** The summary printed after each build. */
 export function libraryStats({ games }: Library): string[] {
   const kinds: Record<string, number> = {};
   for (const g of games) kinds[g.kind] = (kinds[g.kind] ?? 0) + 1;
