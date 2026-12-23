@@ -20,7 +20,7 @@ export const stores = sqliteTable("stores", {
 
 /**
  * Latest raw feed per source: a store id, or "wikidata" for the genre list.
- * Kept so the library can be rebuilt without fetching again (like raw/*.json was).
+ * Kept so the library can be rebuilt without fetching again.
  */
 export const rawFeeds = sqliteTable("raw_feeds", {
   sourceId: text("source_id").primaryKey(),

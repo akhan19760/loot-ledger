@@ -1,5 +1,5 @@
-// Search, filter, sort and paginate the library. Same rules the old
-// site/index.html applied in the browser (compute / offersFor).
+// Search, filter, sort and paginate the library. Same rules the retired static
+// site applied in the browser (compute / offersFor).
 import {
   byStockThenPrice,
   listingMatches,

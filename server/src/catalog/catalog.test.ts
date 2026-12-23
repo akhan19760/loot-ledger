@@ -7,10 +7,10 @@ import { cleanTitle, gameKey } from "./titles.ts";
 import { ventureCards } from "../ingest/stores.ts";
 import cases from "./__fixtures__/python-cases.json" with { type: "json" };
 
-// python-cases.json holds outputs of build.py's own functions for tricky inputs,
+// python-cases.json holds outputs of the original Python build's own functions for tricky inputs,
 // generated while the Python scripts were still the reference implementation.
 
-describe("titles (golden cases from build.py)", () => {
+describe("titles (golden cases from the Python build)", () => {
   it.each(cases.titles)("$raw", (c) => {
     const clean = cleanTitle(c.raw);
     expect(clean).toBe(c.clean);
@@ -21,7 +21,7 @@ describe("titles (golden cases from build.py)", () => {
   });
 });
 
-describe("variant beats title (golden cases from build.py)", () => {
+describe("variant beats title (golden cases from the Python build)", () => {
   it.each(cases.variants)("$variant / $title", (c) => {
     expect(detectPlatform(c.variant, c.title)).toBe(c.platform);
     expect(detectCondition(c.variant, c.title)).toBe(c.condition);
@@ -29,13 +29,13 @@ describe("variant beats title (golden cases from build.py)", () => {
   });
 });
 
-describe("kind (golden cases from build.py)", () => {
+describe("kind (golden cases from the Python build)", () => {
   it.each(cases.kinds)("$title $meta", (c) => {
     expect(detectKind(c.title, c.meta)).toBe(c.kind);
   });
 });
 
-describe("genres (golden cases from build.py)", () => {
+describe("genres (golden cases from the Python build)", () => {
   it.each(cases.broadGenres)("$in", (c) => {
     expect(broadGenres(c.in)).toEqual(c.out);
   });
@@ -49,7 +49,7 @@ describe("genres (golden cases from build.py)", () => {
   });
 });
 
-describe("generic PlayStation fallback (not in build.py)", () => {
+describe("generic PlayStation fallback (not in the Python build)", () => {
   it("uses PlayStation when a listing names no specific console", () => {
     // Venture Games: title, variant and tags never say PS4/PS5
     expect(detectPlatform("New", "EA Sports FC 27", "Games | Games | PlayStation")).toBe("PlayStation");

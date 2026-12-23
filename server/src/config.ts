@@ -9,7 +9,7 @@ const Env = z.object({
   HOST: z.string().default("127.0.0.1"),
   PORT: z.coerce.number().int().positive().default(3001),
   DB_PATH: z.string().default("data/ugs.db"),
-  // Still at the repo root while the Python scripts read it; moves to server/ at cleanup.
+  // At the repo root, shared with the deploy builds.
   STORES_FILE: z.string().default("../stores.json"),
   // Pause between page requests to the same store, to be polite.
   FETCH_DELAY_MS: z.coerce.number().int().min(0).default(1000),

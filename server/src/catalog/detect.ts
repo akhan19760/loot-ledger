@@ -1,5 +1,5 @@
 // Classify a store listing: platform, condition, disc/digital and kind.
-// Port of build.py; the patterns are unchanged Python regexes (see pyregex.ts).
+// Ported from the original Python build; the patterns are unchanged Python regexes (see pyregex.ts).
 import type { Condition, Kind } from "@lootledger/shared";
 import { pyRegex } from "./pyregex.ts";
 
