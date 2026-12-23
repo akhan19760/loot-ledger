@@ -142,6 +142,54 @@ describe("Venture Games adapter", () => {
     });
   });
 
+  it("reads the cart fields when each input's attributes are on their own lines", () => {
+    const multiline = `
+      <div class="product-cart"
+          data-url="/product/1294?cat=ea-sports-fc-27-ps5-new">
+        <div class="bottom-set-button">
+          <input
+              type="hidden"
+              class="addToCardHiddenId"
+              value="1294"
+          >
+          <input
+              type="hidden"
+              class="addToCardName"
+              value="EA Sports FC 27 - PS5 New"
+          >
+          <input
+              type="hidden"
+              class="addToCardPrice"
+              value="16000"
+          >
+          <input
+              type="hidden"
+              class="addToCardMRP"
+              value="16000"
+          >
+          <input
+              type="hidden"
+              class="addToCardImage"
+              value="uploads/1294.jpeg"
+          >
+          <input
+              type="hidden"
+              class="addToCardStock"
+              value="5"
+          >
+          <input
+              type="hidden"
+              class="addToCardCategory"
+              value="PS5 Games - New"
+          >
+        </div>
+      </div>`;
+    expect(ventureCards(multiline)).toEqual([{
+      id: 1294, name: "EA Sports FC 27 - PS5 New", price: 16000, mrp: 16000, stock: 5,
+      category: "PS5 Games - New", url: "/product/1294?cat=ea-sports-fc-27-ps5-new", image: "uploads/1294.jpeg",
+    }]);
+  });
+
   it("turns cards into listings with platform, condition and sale price", () => {
     const products = ventureCards(page);
     const ls = buildLibrary({ stores: [store], feeds: new Map([[store.id, { fetchedAt: "", products }]]), wikidata: null })
